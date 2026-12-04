@@ -48,7 +48,7 @@ function App() {
           ))}
         </ul>
       )}
-      <dialog className="card-preview" ref={preview} aria-label={selectedCard?.name ?? 'カードの拡大表示'} onClose={() => setSelectedCard(null)}>
+      <dialog className="card-preview" ref={preview} closedby="any" aria-label={selectedCard?.name ?? 'カードの拡大表示'} onClose={() => setSelectedCard(null)}>
         <button type="button" onClick={() => preview.current?.close()}>閉じる</button>
         {selectedCard && <img src={selectedCard.imageUrl} alt={selectedCard.name} />}
       </dialog>
