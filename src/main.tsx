@@ -8,6 +8,8 @@ function App() {
   const [pack, setPack] = useState<Card[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const preview = useRef<HTMLDialogElement>(null);
+  const [selectedCard, setSelectedCard] = useState<Card | null>(null);
 
   async function openPack() {
     setLoading(true);
@@ -23,6 +25,11 @@ function App() {
     }
   }
 
+  function showCard(card: Card) {
+    setSelectedCard(card);
+    preview.current?.showModal();
+  }
+
   return (
     <main>
       <h1>MTG ランダムパック</h1>
@@ -33,10 +40,18 @@ function App() {
       {pack.length > 0 && (
         <ul aria-label="引いたカード">
           {pack.map((card) => (
-            <li key={card.imageUrl}><img src={card.imageUrl} alt={card.name} width="223" height="310" /></li>
+            <li key={card.imageUrl}>
+              <button className="card-thumbnail" type="button" aria-haspopup="dialog" onClick={() => showCard(card)}>
+                <img src={card.imageUrl} alt={card.name} width="223" height="310" />
+              </button>
+            </li>
           ))}
         </ul>
       )}
+      <dialog className="card-preview" ref={preview} aria-label={selectedCard?.name ?? 'カードの拡大表示'} onClose={() => setSelectedCard(null)}>
+        <button type="button" onClick={() => preview.current?.close()}>閉じる</button>
+        {selectedCard && <img src={selectedCard.imageUrl} alt={selectedCard.name} />}
+      </dialog>
     </main>
   );
 }

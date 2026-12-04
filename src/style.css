@@ -22,8 +22,42 @@ ul {
   list-style: none;
 }
 
-img {
+.card-thumbnail {
   display: block;
   width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.card-thumbnail img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.card-preview {
+  box-sizing: border-box;
+  max-width: calc(100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+.card-preview::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+.card-preview button {
+  margin-bottom: 0.5rem;
+}
+
+.card-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 7rem);
+  width: auto;
   height: auto;
 }
