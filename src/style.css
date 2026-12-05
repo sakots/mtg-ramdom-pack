@@ -50,8 +50,18 @@ ul {
   background: rgb(0 0 0 / 75%);
 }
 
-.card-preview button {
+.card-preview-controls {
+  display: flex;
+  gap: 0.25rem;
   margin-bottom: 0.5rem;
+}
+
+.card-preview-controls button {
+  padding-inline: 0.6em;
+}
+
+.card-preview-controls button[aria-disabled="true"] {
+  color: GrayText;
 }
 
 .card-preview img {
