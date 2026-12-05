@@ -94,6 +94,9 @@ function App() {
           <button type="button" onClick={() => preview.current?.close()}>閉じる</button>
           <button type="button" aria-disabled={selectedIndex === null || selectedIndex === 0} onClick={() => moveCard(-1)}>前へ</button>
           <button type="button" aria-disabled={selectedIndex === null || selectedIndex === pack.length - 1} onClick={() => moveCard(1)}>次へ</button>
+          <span className="card-preview-position" role="status">
+            {selectedIndex === null ? '' : `${selectedIndex + 1} / ${pack.length}`}
+          </span>
         </div>
         {selectedCard && <img src={selectedCard.imageUrl} alt={selectedCard.name} />}
       </dialog>

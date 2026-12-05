@@ -60,6 +60,13 @@ ul {
   padding-inline: 0.6em;
 }
 
+.card-preview-position {
+  align-self: center;
+  margin-inline-start: 0.25rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 .card-preview-controls button[aria-disabled="true"] {
   color: GrayText;
 }
