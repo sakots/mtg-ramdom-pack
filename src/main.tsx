@@ -9,7 +9,8 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const preview = useRef<HTMLDialogElement>(null);
-  const [selectedCard, setSelectedCard] = useState<Card | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const selectedCard = selectedIndex === null ? null : pack[selectedIndex];
 
   async function openPack() {
     setLoading(true);
@@ -25,9 +26,17 @@ function App() {
     }
   }
 
-  function showCard(card: Card) {
-    setSelectedCard(card);
+  function showCard(index: number) {
+    setSelectedIndex(index);
     preview.current?.showModal();
+  }
+
+  function moveCard(offset: number) {
+    setSelectedIndex((index) => {
+      if (index === null) return null;
+      const next = index + offset;
+      return next >= 0 && next < pack.length ? next : index;
+    });
   }
 
   return (
@@ -39,17 +48,32 @@ function App() {
       {error && <p role="alert">パックを開けませんでした。もう一度お試しください。<br />{error}</p>}
       {pack.length > 0 && (
         <ul aria-label="引いたカード">
-          {pack.map((card) => (
+          {pack.map((card, index) => (
             <li key={card.imageUrl}>
-              <button className="card-thumbnail" type="button" aria-haspopup="dialog" onClick={() => showCard(card)}>
+              <button className="card-thumbnail" type="button" aria-haspopup="dialog" onClick={() => showCard(index)}>
                 <img src={card.imageUrl} alt={card.name} width="223" height="310" />
               </button>
             </li>
           ))}
         </ul>
       )}
-      <dialog className="card-preview" ref={preview} closedby="any" aria-label={selectedCard?.name ?? 'カードの拡大表示'} onClose={() => setSelectedCard(null)}>
-        <button type="button" onClick={() => preview.current?.close()}>閉じる</button>
+      <dialog
+        className="card-preview"
+        ref={preview}
+        closedby="any"
+        aria-label={selectedCard?.name ?? 'カードの拡大表示'}
+        onClose={() => setSelectedIndex(null)}
+        onKeyDown={(event) => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          moveCard(event.key === 'ArrowLeft' ? -1 : 1);
+        }}
+      >
+        <div className="card-preview-controls">
+          <button type="button" onClick={() => preview.current?.close()}>閉じる</button>
+          <button type="button" aria-disabled={selectedIndex === null || selectedIndex === 0} onClick={() => moveCard(-1)}>前へ</button>
+          <button type="button" aria-disabled={selectedIndex === null || selectedIndex === pack.length - 1} onClick={() => moveCard(1)}>次へ</button>
+        </div>
         {selectedCard && <img src={selectedCard.imageUrl} alt={selectedCard.name} />}
       </dialog>
     </main>
