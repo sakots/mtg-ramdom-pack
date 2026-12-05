@@ -70,4 +70,5 @@ ul {
   max-height: calc(100dvh - 7rem);
   width: auto;
   height: auto;
+  touch-action: pan-y pinch-zoom;
 }
