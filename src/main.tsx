@@ -39,6 +39,8 @@ function App() {
     });
   }
 
+  const swipeStart = useRef<{ id: number; x: number; y: number } | null>(null);
+
   return (
     <main>
       <h1>MTG ランダムパック</h1>
@@ -62,11 +64,30 @@ function App() {
         ref={preview}
         closedby="any"
         aria-label={selectedCard?.name ?? 'カードの拡大表示'}
-        onClose={() => setSelectedIndex(null)}
+        onClose={() => {
+          swipeStart.current = null;
+          setSelectedIndex(null);
+        }}
         onKeyDown={(event) => {
           if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
           event.preventDefault();
           moveCard(event.key === 'ArrowLeft' ? -1 : 1);
+        }}
+        onTouchStart={(event) => {
+          const touch = event.touches[0];
+          swipeStart.current = event.touches.length === 1 && event.target instanceof HTMLImageElement
+            ? { id: touch.identifier, x: touch.clientX, y: touch.clientY }
+            : null;
+        }}
+        onTouchCancel={() => { swipeStart.current = null; }}
+        onTouchEnd={(event) => {
+          const start = swipeStart.current;
+          swipeStart.current = null;
+          const touch = event.changedTouches[0];
+          if (!start || event.touches.length !== 0 || touch.identifier !== start.id) return;
+          const dx = touch.clientX - start.x;
+          const dy = touch.clientY - start.y;
+          if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) moveCard(dx < 0 ? 1 : -1);
         }}
       >
         <div className="card-preview-controls">
